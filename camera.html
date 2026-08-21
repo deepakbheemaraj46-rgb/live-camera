@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Camera</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white;margin:0;padding:20px}
+video{width:100%;max-width:700px;background:#000;border-radius:12px}
+button{padding:14px 22px;margin:10px;border:0;border-radius:8px;font-size:16px}
+</style>
+</head>
+<body>
+<h2>Live Camera</h2>
+<video id="video" autoplay playsinline muted></video><br>
+<button onclick="startCamera()">Start Camera</button>
+<p id="status">Camera is off</p>
+<script>
+async function startCamera(){
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  document.getElementById("video").srcObject=stream;
+  document.getElementById("status").textContent="Camera is running";
+ }catch(e){
+  document.getElementById("status").textContent="Camera permission denied or unavailable";
+ }
+}
+</script>
+</body>
+</html>
